@@ -1,5 +1,11 @@
 # Changelog
 
+## v2026.12.14 - 2026-12-14
+
+- Recognized beam size tables without category headings when at least two size and mark rows align in the CAD model space.
+- Matched suffixed beam mark patterns such as `Bna` and `gnp` before broader patterns; narrowed numeric wildcard matching to avoid unintended marks.
+- Updated the structural beam instructions for Revit 2019 and 2020.
+
 ## v2026.11.05 - 2026-11-05
 
 - Improved automatic sheet placement for Revit 2019 and 2020: edited crop bounds now determine view size, spacing, and the 3 cm bottom gap.

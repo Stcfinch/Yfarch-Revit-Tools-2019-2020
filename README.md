@@ -6,7 +6,7 @@ Yfarch Revit Tools supports Autodesk Revit 2019 and 2020 with modeling, joining,
 
 ## 下載 Download
 
-最新版本：[`v2026.11.05`](updates/2026-11-05.md)。
+最新版本：[`v2026.12.14`](updates/2026-12-14.md)。
 
 請到 GitHub Releases 頁面下載最新版安裝檔：
 
@@ -77,7 +77,7 @@ Generates Revit structural columns from CAD column layers, supporting both concr
 
 ### 4. 結構樑 Auto Structural Beams
 
-選取已連結 CAD 的樑雙線與標號圖層，產生 Revit 結構樑。樑寬取自雙線；樑深優先讀取標號旁的尺寸，否則依標號查同一份 CAD 中可辨識的表格。可讀取圖塊屬性中的編號與尺寸，並輸出未配對或尺寸不符的檢查結果。
+選取已連結 CAD 的樑雙線與標號圖層，產生 Revit 結構樑。樑寬取自雙線；樑深優先讀取標號旁的尺寸，否則依標號查同一份 CAD 中可辨識的表格。可讀取圖塊屬性中的編號與尺寸，並輸出未配對或尺寸不符的檢查結果。現在也支援沒有「大梁／小梁」標題、左側尺寸與右側編號對齊的表格，以及帶尾碼的通用樑號。
 
 Generates Revit structural beams from selected layers in a linked CAD file. Width comes from the beam lines; depth comes from a nearby annotation or, when available, a matching table in the same CAD file. Block attributes can supply marks and sizes, and the tool reports unmatched marks and size discrepancies.
 
