@@ -1,5 +1,12 @@
 # Changelog
 
+## v.2026.12.14.2 - 2026-12-14
+
+- Added grid numbering direction and starting-label settings, including previews, alphabetic rollover, and checks for conflicts with existing grid names.
+- Updated grid-spacing warnings and reports to use the selected grid labels.
+- Changed parking numbering to start from an endpoint picked on the route, with endpoint snapping, retry for invalid picks, cancellation before changes, and selection of the first numbered parking space.
+- Added independent grid and parking numbering tests, and updated the Chinese and English instructions.
+
 ## v2026.12.14 - 2026-12-14
 
 - Recognized beam size tables without category headings when at least two size and mark rows align in the CAD model space.

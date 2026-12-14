@@ -6,7 +6,7 @@ Yfarch Revit Tools supports Autodesk Revit 2019 and 2020 with modeling, joining,
 
 ## 下載 Download
 
-最新版本：[`v2026.12.14`](updates/2026-12-14.md)。
+最新版本：[`v.2026.12.14.2`](updates/2026-12-14-2.md)。
 
 請到 GitHub Releases 頁面下載最新版安裝檔：
 
@@ -65,9 +65,9 @@ Provides a table-based Revit Level editor for managing level names, floor height
 
 ### 2. 網格 Auto Grids
 
-由 CAD 軸線圖層產生 Revit Grid，協助快速建立模型基準，減少手動建立軸線、檢查軸號與調整定位基準的時間。
+由 CAD 軸線圖層產生 Revit Grid。建立前可分別指定左右／上下編號方向，以及數字、英文字母的起始編號，並預覽首尾編號；若與既有軸號重複，會先提示調整。預設為由左到右從 1、由下到上從 A 開始，方向以模型 X/Y 座標為準。
 
-Creates Revit grids from CAD grid layers to speed up early model setup and reduce repetitive grid creation and checking work.
+Creates Revit grids from CAD grid layers with selectable numbering directions, starting numbers and letters, and a numbering preview. Existing grid-name conflicts are checked before creation. Directions follow model X/Y coordinates.
 
 ### 3. 結構柱 Auto Structural Columns
 
@@ -129,9 +129,9 @@ Cuts beam-wall intersections based on selected plan-view cut lines and supports 
 
 ### 12. 車位編號 Parking Space Numbering
 
-依照選取路徑與設定規則，批次建立或更新停車位編號，降低地下室、停車場與大量車位平面逐一輸入編號的時間與錯誤。
+選取連續路徑並設定編號格式後，在圖上使用端點鎖點指定路徑起點，沿線更新停車位的備註編號。點到中間接點或其他位置會要求重選，按 Esc 可取消；完成後會反白選取第一個完成編號的車位。
 
-Creates or updates parking space numbers in batches based on selected paths and numbering rules.
+Updates parking-space comments along a selected route, starting from an endpoint picked with endpoint snapping. Invalid picks can be retried, Esc cancels before changes, and the first numbered parking space is selected on completion.
 
 ### 13. 軸線尺寸 Grid Dimension
 
