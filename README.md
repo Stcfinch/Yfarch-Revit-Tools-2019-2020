@@ -6,7 +6,7 @@ Yfarch Revit Tools supports Autodesk Revit 2019 and 2020 with modeling, joining,
 
 ## 下載 Download
 
-最新版本：[`v.2026.12.14.2`](updates/2026-12-14-2.md)。
+最新版本：[`v2026.12.15`](updates/2026-12-15.md)。
 
 請到 GitHub Releases 頁面下載最新版安裝檔：
 
@@ -77,9 +77,9 @@ Generates Revit structural columns from CAD column layers, supporting both concr
 
 ### 4. 結構樑 Auto Structural Beams
 
-選取已連結 CAD 的樑雙線與標號圖層，產生 Revit 結構樑。樑寬取自雙線；樑深優先讀取標號旁的尺寸，否則依標號查同一份 CAD 中可辨識的表格。可讀取圖塊屬性中的編號與尺寸，並輸出未配對或尺寸不符的檢查結果。現在也支援沒有「大梁／小梁」標題、左側尺寸與右側編號對齊的表格，以及帶尾碼的通用樑號。
+選取已連結 CAD 的樑雙線與標號圖層，產生 Revit 結構樑。樑寬取自雙線；樑深優先讀取標號旁的尺寸，否則依標號查同一份 CAD 中可辨識的表格。可讀取圖塊屬性中的編號與尺寸，並輸出未配對或尺寸不符的檢查結果。支援沒有「大梁／小梁」標題、左側尺寸與右側編號對齊的表格，以及帶尾碼的通用樑號。尺寸在左的表格新增支援 `FB／FG／Fb／Fg／FWB` 與 `CB／CG／cb／cg` 編號，保留大小寫、尾碼及原有解析方式。實際操作仍為各樓層分開連結 CAD。
 
-Generates Revit structural beams from selected layers in a linked CAD file. Width comes from the beam lines; depth comes from a nearby annotation or, when available, a matching table in the same CAD file. Block attributes can supply marks and sizes, and the tool reports unmatched marks and size discrepancies.
+Generates Revit structural beams from selected layers in a linked CAD file. Width comes from the beam lines; depth comes from a nearby annotation or, when available, a matching table in the same CAD file. Block attributes can supply marks and sizes, and the tool reports unmatched marks and size discrepancies. Size-first schedules also support F, C and c beam prefixes while preserving existing parsing, case and suffix distinctions. Link each floor separately.
 
 此版本另加入鋼構樑生成、細部尺寸表匯入與匹配、支承端點調整，以及圈出未生成樑編號。補尺寸紀錄依目前樓層篩選，避免混入其他樓層。
 
