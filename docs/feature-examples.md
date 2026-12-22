@@ -112,11 +112,10 @@
 ## 自動圖紙
 
 <details>
-<summary>展開：視圖選取與放置到圖紙的結果</summary>
+<summary>展開：視圖選取與紙上尺寸設定</summary>
 
 在清單勾選要放置的視圖，確認圖號、順序、紙上尺寸與間距。完成後核對圖框內的視圖位置及邊界。
 
 ![自動圖紙清單包含視圖選取、順序與紙上尺寸](../assets/screenshots/sheet-placement.png)
-
 
 </details>
