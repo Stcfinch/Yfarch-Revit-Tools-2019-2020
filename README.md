@@ -6,7 +6,7 @@ Yfarch Revit Tools supports Autodesk Revit 2019 and 2020 with modeling, joining,
 
 ## 下載 Download
 
-最新版本：[`v2026.12.15`](updates/2026-12-15.md)。
+最新版本：[`v2026.12.22`](updates/2026-12-22.md)。
 
 請到 GitHub Releases 頁面下載最新版安裝檔：
 
@@ -27,6 +27,7 @@ Yfarch-Revit-Tools-2019-2020.zip
 - Autodesk Revit 2019 或 2020
 - Windows
 - .NET Framework 4.7.2 或相容環境
+- 需讀取 DWG 編號與尺寸時，另行安裝 ODA File Converter，並保持 CAD 連結來源檔可讀取。
 
 ## 語言支援 Language Support
 
@@ -46,6 +47,8 @@ The installer supports Traditional Chinese and English. The Revit ribbon tab and
 5. 若兩版都要使用，完成第一版安裝後再執行一次安裝程式，選擇另一版。
 6. 重新開啟 Revit，在「永豐工坊」頁籤使用功能。
 
+在新電腦使用 DWG 柱樑編號與尺寸解析前，請確認已另行安裝 ODA File Converter。若報告已讀到樑號、但顯示 `MissingTableSize`，請檢查該份連結 CAD 是否包含對應尺寸表，以及編號格式是否受到支援；這與完全無法讀取 DWG 是不同的問題。
+
 English:
 
 1. Close Autodesk Revit 2019 or 2020 before installing.
@@ -54,6 +57,18 @@ English:
 4. Run setup and choose Revit 2019 or 2020.
 5. To use both versions, run setup again and choose the other version.
 6. Restart Revit and open the 「永豐工坊」 ribbon tab.
+
+Install ODA File Converter separately for features that read marks and sizes from DWG files, and keep the linked CAD source accessible. A `MissingTableSize` result means a readable mark could not resolve a matching size; check the schedule and mark format in the linked file.
+
+## 操作與成果截圖 Screenshots
+
+[查看功能圖解與操作範例](docs/feature-examples.md)，包含樓層、網格、柱樑建模、接合牆體、車位編號、尺寸標註、視圖命名及自動圖紙。
+
+![結構樑生成範例，圖中可見 BD-1 與 BD-2 對應的樑](assets/screenshots/beams-result.png)
+
+結構樑成果範例。`v2026.12.22` 恢復 `Bn-n／Gn-n` 的英數雙段通用編號，支援 `BD-1`、`BA-1` 與 `G12-4`；[查看對應尺寸表與圖解](docs/feature-examples.md#結構樑與尺寸表)。
+
+Browse the illustrated guide for example dialogs and results, including CAD beam schedules, modeling, dimensioning, and sheet placement.
 
 ## 功能介紹 Features
 
@@ -80,6 +95,10 @@ Generates Revit structural columns from CAD column layers, supporting both concr
 選取已連結 CAD 的樑雙線與標號圖層，產生 Revit 結構樑。樑寬取自雙線；樑深優先讀取標號旁的尺寸，否則依標號查同一份 CAD 中可辨識的表格。可讀取圖塊屬性中的編號與尺寸，並輸出未配對或尺寸不符的檢查結果。支援沒有「大梁／小梁」標題、左側尺寸與右側編號對齊的表格，以及帶尾碼的通用樑號。尺寸在左的表格新增支援 `FB／FG／Fb／Fg／FWB` 與 `CB／CG／cb／cg` 編號，保留大小寫、尾碼及原有解析方式。實際操作仍為各樓層分開連結 CAD。
 
 Generates Revit structural beams from selected layers in a linked CAD file. Width comes from the beam lines; depth comes from a nearby annotation or, when available, a matching table in the same CAD file. Block attributes can supply marks and sizes, and the tool reports unmatched marks and size discrepancies. Size-first schedules also support F, C and c beam prefixes while preserving existing parsing, case and suffix distinctions. Link each floor separately.
+
+`Bn-n／Gn-n` 支援英數混合的雙段編號，如 `BD-1`、`BA-1`、`G12-4`；明列編號與範圍尺寸優先於通用規則。詳細畫面見[結構樑與尺寸表圖解](docs/feature-examples.md#結構樑與尺寸表)。
+
+Two-part schedule patterns such as `Bn-n` and `Gn-n` accept alphanumeric parts. Explicit marks and ranges take priority over wildcard rules.
 
 此版本另加入鋼構樑生成、細部尺寸表匯入與匹配、支承端點調整，以及圈出未生成樑編號。補尺寸紀錄依目前樓層篩選，避免混入其他樓層。
 

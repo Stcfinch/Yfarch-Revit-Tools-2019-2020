@@ -1,4 +1,17 @@
-# Changelog
+﻿# Changelog
+
+## v2026.12.22 - 2026-12-22
+
+- Restored alphanumeric support for two-part beam schedule wildcards such as `Bn-n` and `Gn-n`, fixing missing sizes for marks such as `BD-1` and `BA-1`.
+- Applied the same compatibility to parsed schedules and cached entries while preserving explicit-size priority, case sensitivity, suffix rules, and the existing button order.
+- Verified 58 previously missing size matches and preserved 103 successful matches in the B2 floor report; the full comparison run passed 1024 checks.
+- Added an illustrated feature guide with 17 screenshots covering modeling, joining, numbering, dimensioning, view naming, and sheet placement.
+
+## v2026.12.15 - 2026-12-15
+
+- Added F, C and c beam prefixes to size-first schedules, including mixed mark cells.
+- Kept existing schedule parsers, case and suffix distinctions, aligned-row checks, and column exclusions.
+- Verified two floor samples and 18 reference schedules containing 234 size declarations.
 
 ## v.2026.12.14.2 - 2026-12-14
 
