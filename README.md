@@ -1,26 +1,40 @@
 ﻿# 永豐工坊｜Revit 2019／2020 工具集
 
-永豐工坊是一套支援 Autodesk Revit 2019 與 2020 的外掛工具集，協助處理建模、接合、尺寸標註、視圖整理、圖紙編排與匯出等工作。
+永豐工坊協助建築與結構團隊從 CAD 建模、處理構件接合，到標註尺寸、編排圖紙與匯出模型。Revit 2019 另可選裝 **Delures Revit MCP v2.2.0 相容版**，讓自行設定的 AI 用戶端連接 Revit。
 
-Yfarch Revit Tools supports Autodesk Revit 2019 and 2020 with modeling, joining, dimensioning, view preparation, sheet placement, and export tools.
+Yfarch Revit Tools supports CAD-based modeling, joining, dimensioning, sheet layout and export in Revit 2019 and 2020. Revit 2019 also supports an optional Delures Revit MCP integration for your own AI client.
 
 ## 下載 Download
 
-最新版本 [`v2026.12.23`](updates/2026-12-23.md) 將 Revit 2019 的「連線開關」改接 Delures Revit MCP v2.2.0 相容版。Revit 2020 沿用原有連線功能。
+**[下載最新版 ZIP · Download ZIP](https://github.com/Stcfinch/Yfarch-Revit-Tools-2019-2020/releases/latest/download/Yfarch-Revit-Tools-2019-2020.zip)**　·　[發布紀錄與 SHA-256](https://github.com/Stcfinch/Yfarch-Revit-Tools-2019-2020/releases/latest)　·　[30 張操作截圖](docs/feature-examples.md)
 
-請到 GitHub Releases 頁面下載最新版安裝檔：
+目前版本 [v2026.12.23](updates/2026-12-23.md)。解壓縮後執行 `Yfarch-Revit-Tools-2019-2020_Setup.exe`。永豐工坊外掛提供 7 天免費試用，期滿後須啟用授權。
 
-Download the latest installer from the GitHub Releases page:
+Extract the ZIP and run the setup executable. The Yfarch add-in includes a 7-day trial. Activation is required after the trial.
 
-https://github.com/Stcfinch/Yfarch-Revit-Tools-2019-2020/releases
+## 版本與連線功能 Version comparison
 
-目前建議下載檔案：
+| 功能 | Revit 2019 | Revit 2020 |
+| --- | --- | --- |
+| 永豐工坊建模、標註、出圖與匯出 | 支援 | 支援 |
+| 「連線開關」所在面板 | Delures Revit MCP | AI 協同作業 |
+| 連線方式 | Delures Revit MCP v2.2.0 相容版，預設勾選 | 沿用原有本機連線 |
+| AI 用戶端與模型帳號 | 自行準備 | 自行準備 |
+| 永豐工坊內部 AI 代理人團隊 | 未隨附 | 未隨附 |
 
-Recommended release package:
+**只使用一般外掛**時，可在安裝時取消勾選「連線開關」。**要連接 Revit 2019**，請參閱[安裝與連線說明](updates/2026-12-23.md)，其中列出執行環境、用戶端設定路徑與服務開關方式。安裝包內含指定版本的離線檔案，不會自動下載其他版本。
 
-```text
-Yfarch-Revit-Tools-2019-2020.zip
-```
+Revit 2020 keeps its existing local connection. Neither version includes an AI client, a model account or Yfarch’s internal agents. For Revit 2019, see the [connection guide](updates/2026-12-23.md).
+
+## 功能分類 Tool groups
+
+| 工作 | 功能 |
+| --- | --- |
+| CAD 與建模 | 樓層、網格、結構柱樑、建築牆、結構樓板 |
+| 接合與切割 | 接合面修正、牆體與樓層交界、柱樑接合順序、樑牆切割 |
+| 編號與標註 | 車位編號、軸線、樓層、柱位、內外牆與樑位尺寸 |
+| 視圖與交付 | 視圖裁切與命名、自動圖紙化、SketchUp 匯出 |
+| 連線與授權 | 連線開關、授權資訊 |
 
 ## 支援環境 Supported Environment
 
@@ -41,10 +55,10 @@ The installer supports Traditional Chinese and English. The Revit ribbon tab and
 中文：
 
 1. 關閉要安裝的 Autodesk Revit 2019 或 2020。
-2. 到 Releases 頁面下載最新版安裝包。
+2. 下載上方 ZIP。若從 Releases 頁面下載，請選擇 `Yfarch-Revit-Tools-2019-2020.zip`。
 3. 如下載的是 `.zip` 檔，請先解壓縮。
 4. 執行安裝程式，選擇 Revit 2019 或 2020。2019 預設勾選「連線開關 [Delures Revit MCP]」，服務隨 Revit 啟動。只使用一般外掛時，可取消勾選。
-5. 若兩版都要使用，完成第一版安裝後再執行一次安裝程式，選擇另一版。
+5. 若兩版都要使用，請分兩次安裝。兩版共用語言與功能選項，安裝程式只更新所選版本的外掛執行檔。
 6. 重新開啟 Revit，在「永豐工坊」頁籤使用功能。
 
 在新電腦使用 DWG 柱樑編號與尺寸解析前，請確認已另行安裝 ODA File Converter。若報告已讀到樑號、但顯示 `MissingTableSize`，請檢查該份連結 CAD 是否包含對應尺寸表，以及編號格式是否受到支援；這與完全無法讀取 DWG 是不同的問題。
@@ -55,7 +69,7 @@ English:
 2. Download the latest release package from the Releases page.
 3. Extract the `.zip` file if needed.
 4. Run setup and choose Revit 2019 or 2020. For 2019, the optional Delures Revit MCP service is selected by default and starts with Revit. Clear the Connection option to skip it. The integration requires .NET Framework 4.8 and the x64 .NET 8 Runtime.
-5. To use both versions, run setup again and choose the other version.
+5. Run setup once per Revit version. Language and feature preferences are shared. Only the selected version’s binaries are updated.
 6. Restart Revit and open the 「永豐工坊」 ribbon tab.
 
 Install ODA File Converter separately for features that read marks and sizes from DWG files, and keep the linked CAD source accessible. A `MissingTableSize` result means a readable mark could not resolve a matching size; check the schedule and mark format in the linked file.
