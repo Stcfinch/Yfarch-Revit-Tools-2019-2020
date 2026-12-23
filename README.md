@@ -6,7 +6,7 @@ Yfarch Revit Tools supports Autodesk Revit 2019 and 2020 with modeling, joining,
 
 ## 下載 Download
 
-最新版本：[`v2026.12.22`](updates/2026-12-22.md)。
+最新版本 [`v2026.12.23`](updates/2026-12-23.md) 將 Revit 2019 的「連線開關」改接 Delures Revit MCP v2.2.0 相容版。Revit 2020 沿用原有連線功能。
 
 請到 GitHub Releases 頁面下載最新版安裝檔：
 
@@ -26,7 +26,7 @@ Yfarch-Revit-Tools-2019-2020.zip
 
 - Autodesk Revit 2019 或 2020
 - Windows
-- .NET Framework 4.7.2 或相容環境
+- 一般外掛需要 .NET Framework 4.7.2 或相容環境。Revit 2019 使用 Delures 連線時，需另備 .NET Framework 4.8 及 .NET 8 Runtime x64。
 - 需讀取 DWG 編號與尺寸時，另行安裝 ODA File Converter，並保持 CAD 連結來源檔可讀取。
 
 ## 語言支援 Language Support
@@ -43,7 +43,7 @@ The installer supports Traditional Chinese and English. The Revit ribbon tab and
 1. 關閉要安裝的 Autodesk Revit 2019 或 2020。
 2. 到 Releases 頁面下載最新版安裝包。
 3. 如下載的是 `.zip` 檔，請先解壓縮。
-4. 執行安裝程式，選擇 Revit 2019 或 2020。
+4. 執行安裝程式，選擇 Revit 2019 或 2020。2019 預設勾選「連線開關 [Delures Revit MCP]」，服務隨 Revit 啟動。只使用一般外掛時，可取消勾選。
 5. 若兩版都要使用，完成第一版安裝後再執行一次安裝程式，選擇另一版。
 6. 重新開啟 Revit，在「永豐工坊」頁籤使用功能。
 
@@ -54,7 +54,7 @@ English:
 1. Close Autodesk Revit 2019 or 2020 before installing.
 2. Download the latest release package from the Releases page.
 3. Extract the `.zip` file if needed.
-4. Run setup and choose Revit 2019 or 2020.
+4. Run setup and choose Revit 2019 or 2020. For 2019, the optional Delures Revit MCP service is selected by default and starts with Revit. Clear the Connection option to skip it. The integration requires .NET Framework 4.8 and the x64 .NET 8 Runtime.
 5. To use both versions, run setup again and choose the other version.
 6. Restart Revit and open the 「永豐工坊」 ribbon tab.
 
@@ -322,11 +322,13 @@ Detects the border and usable area of loaded title block families without requir
 
 Exports the active Revit 3D view to DWG and launches SketchUp 2020 to convert it into a compatible SKP file for model exchange, presentation, and visualization workflows. The output is saved beside the RVT file in `RevitToSketchUpExports`, with batch and Ruby fallback scripts kept for rerunning the conversion if SketchUp does not finish automatically.
 
-### 26. 連線開關 AI Collaboration
+### 26. 連線開關 Connection
 
-開啟或關閉 AI 本機協作連線，讓 AI 在安全的本機流程中讀取目前模型脈絡，並依明確方案協助建立可復原的 Revit 平面配置。
+**Revit 2019** 在「永豐工坊」頁籤的「Delures Revit MCP」面板按「連線開關」，即可查看本機服務狀態、開關目前視窗的連線，或查看代理人活動。關閉連線只對這次執行有效。安裝包內含 [Delures Revit MCP v2.2.0](https://github.com/Delures/revit-mcp/tree/4fbaa880a49374e490c95257d7ea9121a89350b5) 的 2019 相容版，AI 用戶端與代理人需另行設定。請參閱[安裝與連線說明](updates/2026-12-23.md)。
 
-Turns the local AI collaboration connection on or off, allowing AI-assisted workflows to read the current model context and apply explicit, undoable Revit layout plans through a local process.
+**Revit 2020** 沿用原有的「AI 協同作業」本機連線功能。本次 Delures 整合僅適用於 2019。
+
+In Revit 2019, use Connection in the Delures Revit MCP panel to check the local service, toggle it for the current session or view agent activity. The offline installer includes the 2019 compatibility build of Delures Revit MCP v2.2.0. Configure your own AI client separately. Revit 2020 keeps its existing local connection.
 
 ### 27. 授權資訊 License Information
 

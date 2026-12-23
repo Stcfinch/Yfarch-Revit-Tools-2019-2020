@@ -1,5 +1,11 @@
 ﻿# Changelog
 
+## v2026.12.23 - 2026-12-23
+
+- Integrated the Revit 2019 compatibility build of Delures Revit MCP v2.2.0 into the offline installer. Revit 2020 retains its existing connection.
+- The 2019 Connection command now shows service status, controls the current session and opens the activity panel. The service starts with Revit when installed.
+- Setup verifies the bundled files, checks for conflicting registrations and preserves the other Revit version's binaries. See the [installation and connection guide](updates/2026-12-23.md).
+
 ## v2026.12.22 - 2026-12-22
 
 - Restored alphanumeric support for two-part beam schedule wildcards such as `Bn-n` and `Gn-n`, fixing missing sizes for marks such as `BD-1` and `BA-1`.
