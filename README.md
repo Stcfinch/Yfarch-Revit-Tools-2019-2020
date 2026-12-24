@@ -6,11 +6,11 @@ Yfarch Revit Tools supports CAD-based modeling, joining, dimensioning, sheet lay
 
 ## 下載 Download
 
-**[下載最新版 ZIP · Download ZIP](https://github.com/Stcfinch/Yfarch-Revit-Tools-2019-2020/releases/latest/download/Yfarch-Revit-Tools-2019-2020.zip)**　·　[發布紀錄與 SHA-256](https://github.com/Stcfinch/Yfarch-Revit-Tools-2019-2020/releases/latest)　·　[30 張操作截圖](docs/feature-examples.md)
+**[下載安裝程式 · Download Setup.exe](https://github.com/Stcfinch/Yfarch-Revit-Tools-2019-2020/releases/latest/download/Yfarch-Revit-Tools-2019-2020_Setup.exe)**　·　[發布紀錄與 SHA-256](https://github.com/Stcfinch/Yfarch-Revit-Tools-2019-2020/releases/latest)　·　[30 張操作截圖](docs/feature-examples.md)
 
-目前版本 [v2026.12.23](updates/2026-12-23.md)。解壓縮後執行 `Yfarch-Revit-Tools-2019-2020_Setup.exe`。永豐工坊外掛提供 7 天免費試用，期滿後須啟用授權。
+目前版本 [v2026.12.24](updates/2026-12-24.md)。下載後直接執行 `Yfarch-Revit-Tools-2019-2020_Setup.exe`。永豐工坊外掛提供 7 天免費試用，期滿後須啟用授權。
 
-Extract the ZIP and run the setup executable. The Yfarch add-in includes a 7-day trial. Activation is required after the trial.
+Download and run the setup executable. The Yfarch add-in includes a 7-day trial. Activation is required after the trial.
 
 ## 版本與連線功能 Version comparison
 
@@ -22,9 +22,9 @@ Extract the ZIP and run the setup executable. The Yfarch add-in includes a 7-day
 | AI 用戶端與模型帳號 | 自行準備 | 自行準備 |
 | 永豐工坊內部 AI 代理人團隊 | 未隨附 | 未隨附 |
 
-**只使用一般外掛**時，可在安裝時取消勾選「連線開關」。**要連接 Revit 2019**，請參閱[安裝與連線說明](updates/2026-12-23.md)，其中列出執行環境、用戶端設定路徑與服務開關方式。安裝包內含指定版本的離線檔案，不會自動下載其他版本。
+**只使用一般外掛**時，可在安裝時取消勾選「連線開關」。**要連接 Revit 2019**，請參閱[安裝與連線說明](updates/2026-12-24.md)，其中列出執行環境、用戶端設定路徑與服務開關方式。安裝包內含指定版本的離線檔案，不會自動下載其他版本。
 
-Revit 2020 keeps its existing local connection. Neither version includes an AI client, a model account or Yfarch’s internal agents. For Revit 2019, see the [connection guide](updates/2026-12-23.md).
+Revit 2020 keeps its existing local connection. Neither version includes an AI client, a model account or Yfarch’s internal agents. For Revit 2019, see the [connection guide](updates/2026-12-24.md).
 
 ## 功能分類 Tool groups
 
@@ -55,8 +55,8 @@ The installer supports Traditional Chinese and English. The Revit ribbon tab and
 中文：
 
 1. 關閉要安裝的 Autodesk Revit 2019 或 2020。
-2. 下載上方 ZIP。若從 Releases 頁面下載，請選擇 `Yfarch-Revit-Tools-2019-2020.zip`。
-3. 如下載的是 `.zip` 檔，請先解壓縮。
+2. 下載 `Yfarch-Revit-Tools-2019-2020_Setup.exe`。GitHub 自動產生的兩個 Source code 壓縮檔只收錄公開文件、截圖、授權與倉庫設定，不含外掛原始碼。
+3. 可用 PowerShell 的 `Get-FileHash -Algorithm SHA256` 核對安裝檔與發行頁列出的校驗值。
 4. 執行安裝程式，選擇 Revit 2019 或 2020。2019 預設勾選「連線開關 [Delures Revit MCP]」，服務隨 Revit 啟動。只使用一般外掛時，可取消勾選。
 5. 若兩版都要使用，請分兩次安裝。兩版共用語言與功能選項，安裝程式只更新所選版本的外掛執行檔。
 6. 重新開啟 Revit，在「永豐工坊」頁籤使用功能。
@@ -66,8 +66,8 @@ The installer supports Traditional Chinese and English. The Revit ribbon tab and
 English:
 
 1. Close Autodesk Revit 2019 or 2020 before installing.
-2. Download the latest release package from the Releases page.
-3. Extract the `.zip` file if needed.
+2. Download the Setup.exe file. GitHub’s Source code archives contain only the public documentation, screenshots, license and repository settings.
+3. Optionally compare the installer’s SHA-256 hash with the value on the release page.
 4. Run setup and choose Revit 2019 or 2020. For 2019, the optional Delures Revit MCP service is selected by default and starts with Revit. Clear the Connection option to skip it. The integration requires .NET Framework 4.8 and the x64 .NET 8 Runtime.
 5. Run setup once per Revit version. Language and feature preferences are shared. Only the selected version’s binaries are updated.
 6. Restart Revit and open the 「永豐工坊」 ribbon tab.
@@ -98,7 +98,11 @@ Provides a table-based Revit Level editor for managing level names, floor height
 
 Creates Revit grids from CAD grid layers with selectable numbering directions, starting numbers and letters, and a numbering preview. Existing grid-name conflicts are checked before creation. Directions follow model X/Y coordinates.
 
-先點選 CAD 軸線圖層，再設定方向、起始號碼並確認預覽。
+先點選 CAD 軸線圖層，再設定方向、起始號碼並確認預覽。啟用軸距自動修正後，平行軸距會調整為 0.5 cm 的倍數。雲形線會標出修正過的網格，出圖前請核對修訂表。
+
+若偵測到全棟裁切範圍，可將網格端點對齊範圍。找不到有效範圍時保留 CAD 線長。垂直網格標號預設在上方，水平網格標號預設在右側。
+
+Optional spacing correction sets parallel grid intervals to multiples of 5 mm. Revision clouds mark adjusted grids. Check the revision schedule before issuing sheets. Grid ends can align with the building crop limits when available.
 
 ![網格編號設定包含左右上下方向與起始號碼](assets/screenshots/grids-numbering.png)
 
@@ -338,7 +342,7 @@ Exports the active Revit 3D view to DWG and launches SketchUp 2020 to convert it
 
 ### 26. 連線開關 Connection
 
-**Revit 2019** 在「永豐工坊」頁籤的「Delures Revit MCP」面板按「連線開關」，即可查看本機服務狀態、開關目前視窗的連線，或查看代理人活動。關閉連線只對這次執行有效。安裝包內含 [Delures Revit MCP v2.2.0](https://github.com/Delures/revit-mcp/tree/4fbaa880a49374e490c95257d7ea9121a89350b5) 的 2019 相容版，AI 用戶端與代理人需另行設定。請參閱[安裝與連線說明](updates/2026-12-23.md)。
+**Revit 2019** 在「永豐工坊」頁籤的「Delures Revit MCP」面板按「連線開關」，即可查看本機服務狀態、開關目前視窗的連線，或查看代理人活動。關閉連線只對這次執行有效。安裝包內含 [Delures Revit MCP v2.2.0](https://github.com/Delures/revit-mcp/tree/4fbaa880a49374e490c95257d7ea9121a89350b5) 的 2019 相容版，AI 用戶端與代理人需另行設定。請參閱[安裝與連線說明](updates/2026-12-24.md)。
 
 **Revit 2020** 沿用原有的「AI 協同作業」本機連線功能。本次 Delures 整合僅適用於 2019。
 

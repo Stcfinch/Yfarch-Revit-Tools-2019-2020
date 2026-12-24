@@ -1,5 +1,10 @@
 ﻿# Changelog
 
+## v2026.12.24 - 2026-12-24
+
+- Published a single [Windows installer](https://github.com/Stcfinch/Yfarch-Revit-Tools-2019-2020/releases/download/v2026.12.24/Yfarch-Revit-Tools-2019-2020_Setup.exe) with its SHA-256 in the release notes.
+- Added optional 5 mm grid spacing correction, revision clouds for adjusted grids and alignment to building crop limits. See the [grid and connection guide](updates/2026-12-24.md).
+
 ## v2026.12.23 - 2026-12-23
 
 - Integrated the Revit 2019 compatibility build of Delures Revit MCP v2.2.0 into the offline installer. Revit 2020 retains its existing connection.
